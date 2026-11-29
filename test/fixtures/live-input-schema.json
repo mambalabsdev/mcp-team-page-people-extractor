@@ -1,9 +1,9 @@
 {
   "_provenance": {
     "actorId": "j8a9zX0k4mNbvDbWK",
-    "buildId": "TJEZJBVDeptrcfjWg",
-    "buildNumber": "0.0.14",
-    "readAt": "2026-10-05T15:44:55.706Z"
+    "buildId": "3ZcpMwHqH6w6LvYkG",
+    "buildNumber": "0.0.32",
+    "readAt": "2026-11-29T10:15:39.130Z"
   },
   "title": "Team Page People Extractor",
   "description": "Give it a company domain. It returns the people that company publishes on its own team, leadership or about page: names, titles, and the page each one came from. Nothing here reads LinkedIn or any other profile network.",
@@ -17,6 +17,30 @@
       "editor": "textfield",
       "prefill": "swishdata.com",
       "example": "swishdata.com"
+    },
+    "domains": {
+      "title": "Domains (batch)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "A list of company domains, one row per domain in one run. Use this or Domain; when both are set, this list wins. Each domain is billed as its own row.",
+      "default": [],
+      "prefill": []
+    },
+    "domains_dataset_id": {
+      "title": "Domains from an Apify dataset",
+      "type": "string",
+      "editor": "resourcePicker",
+      "resourceType": "dataset",
+      "resourcePermissions": [
+        "READ"
+      ],
+      "description": "Optional. An Apify dataset whose items carry a domain, company_domain, website, or url field. When set, this replaces Domain and Domains (batch). Up to 10,000 domains, deduped. Each domain is billed as its own row."
+    },
+    "domains_csv_url": {
+      "title": "Domains from a CSV URL",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. A public link to a CSV file with a header row and a domain, company_domain, website, or url column. When set, this replaces Domain and Domains (batch), and adds to the dataset list if both are set. Up to 10,000 domains, deduped."
     },
     "output_grain": {
       "title": "Output grain",
@@ -84,21 +108,19 @@
       "default": "false",
       "prefill": "false"
     },
-    "source_tag": {
-      "title": "Source Tag",
-      "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "hidden"
-    },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
       "type": "number",
       "editor": "number",
       "minimum": 0,
       "description": "Optional. The run stops before any charge that would take this run past this amount, and saves every row already paid for. Leave empty to rely only on the maximum cost per run set in Apify, which the run also honors."
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
   },
-  "required": [
-    "domain"
-  ]
+  "required": []
 }

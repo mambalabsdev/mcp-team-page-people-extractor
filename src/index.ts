@@ -222,7 +222,10 @@ server.registerTool(
       openWorldHint: true,
     },
     inputSchema: {
-    domain: z.string().describe("A single company domain, for example swishdata.com. Protocol and path are stripped."),
+      domains: z.array(z.string()).optional().describe("A list of company domains, one row per domain in one run. Use this or Domain; when both are set, this list wins. Each domain is billed as its own row."),
+      domains_dataset_id: z.string().optional().describe("Optional. An Apify dataset whose items carry a domain, company_domain, website, or url field. When set, this replaces Domain and Domains (batch). Up to 10,000 domains, deduped. Each domain is billed as its own row."),
+      domains_csv_url: z.string().optional().describe("Optional. A public link to a CSV file with a header row and a domain, company_domain, website, or url column. When set, this replaces Domain and Domains (batch), and adds to the dataset list if both are set. Up to 10,000 domains, deduped."),
+    domain: z.string().optional().describe("A single company domain, for example swishdata.com. Protocol and path are stripped."),
     output_grain: z.enum(["person", "company"]).optional().describe("person returns one row per person, which is the default and what most Clay tables want. company returns one row per company with a people_json array plus the first five names and titles flattened into columns. Default: \"person\"."),
     seniority_filter: z.enum(["all", "executive", "leadership"]).optional().describe("all keeps everyone the page published. executive keeps founders and C-level only. leadership adds VPs, directors and heads. Default: \"all\"."),
     max_people: z.string().optional().describe("Sent as a string so Clay can map a column into it. Clamped to 1 to 200. People are ordered by seniority before the cap applies, and anything dropped is logged with the count. Default: \"50\"."),
