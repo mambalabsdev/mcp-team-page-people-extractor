@@ -6,6 +6,8 @@
 
 MCP server for the Mamba Labs [Team Page People Extractor](https://apify.com/mambalabs/team-page-people-extractor) actor on Apify.
 
+![Team Page People Extractor output sample](docs/screenshots/team-page-people-extractor.png)
+
 Give it a company domain and it returns the people that company publishes on its own team, leadership or about page: names, titles, and the page each one came from, plus the careers page and applicant tracking system the company links (`careers_page_url`, `ats_platform`). Nothing here reads LinkedIn or any other profile network.
 
 ## Install
