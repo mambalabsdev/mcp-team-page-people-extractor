@@ -6,7 +6,7 @@
 
 MCP server for the Mamba Labs [Team Page People Extractor](https://apify.com/mambalabs/team-page-people-extractor) actor on Apify.
 
-Give it a company domain and it returns the people that company publishes on its own team, leadership or about page: names, titles, and the page each one came from. Nothing here reads LinkedIn or any other profile network.
+Give it a company domain and it returns the people that company publishes on its own team, leadership or about page: names, titles, and the page each one came from, plus the careers page and applicant tracking system the company links (`careers_page_url`, `ats_platform`). Nothing here reads LinkedIn or any other profile network.
 
 ## Install
 
@@ -34,7 +34,7 @@ Get an Apify token at [console.apify.com/account/integrations](https://console.a
 
 ### `extract_team_page_people`
 
-Give it a company domain and it returns the people that company publishes on its own team, leadership or about page: names, titles, and the page each one came from. Nothing here reads LinkedIn or any other profile network.
+Give it a company domain and it returns the people that company publishes on its own team, leadership or about page: names, titles, and the page each one came from, plus the careers page and applicant tracking system the company links (`careers_page_url`, `ats_platform`). Nothing here reads LinkedIn or any other profile network.
 
 | Input | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Prices from the live pricing record, read 2026-10-16:
 | Event | Price per event (USD) | Fires when |
 | --- | --- | --- |
 | `apify-actor-start` | $0.00005 | Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event). |
-| `person-found` | $0.006 on the Free plan, down to $0.0051 on higher Apify plans | Charged once per person returned. A company with no readable team page returns a summary row and costs nothing beyond the run. In company grain the charge is once per person in the people array, not once per row, so a single row carrying 17 people bills 17 events. |
+| `person-found` | $0.005 on the Free plan, down to $0.00425 on higher Apify plans | Charged once per person returned. A company with no readable team page returns a summary row and costs nothing beyond the run. In company grain the charge is once per person in the people array, not once per row, so a single row carrying 17 people bills 17 events. |
 
 The current price is on the [actor's Apify page](https://apify.com/mambalabs/team-page-people-extractor). Running this server consumes Apify credits.
 
